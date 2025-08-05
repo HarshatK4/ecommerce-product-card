@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { addCart } from "../redux/action";
-
+import ProductCard from "./ProductCard";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 
@@ -107,7 +107,7 @@ const Products = () => {
           </button>
         </div>
 
-        {filter.map((product) => {
+        {/* {filter.map((product) => {
           return (
             <div
               id={product.id}
@@ -130,10 +130,10 @@ const Products = () => {
                   </p>
                 </div>
                 <ul className="list-group list-group-flush">
-                  <li className="list-group-item lead">$ {product.price}</li>
+                  <li className="list-group-item lead">$ {product.price}</li> */}
                   {/* <li className="list-group-item">Dapibus ac facilisis in</li>
                     <li className="list-group-item">Vestibulum at eros</li> */}
-                </ul>
+                {/* </ul>
                 <div className="card-body">
                   <Link
                     to={"/product/" + product.id}
@@ -154,7 +154,14 @@ const Products = () => {
               </div>
             </div>
           );
-        })}
+        })} */}
+        <div className="row">
+  {filter.map((product) => (
+    <div key={product.id} className="col-lg-3 col-md-4 col-sm-6 mb-4">
+      <ProductCard product={product} addProduct={addProduct} />
+    </div>
+  ))}
+</div>
       </>
     );
   };
