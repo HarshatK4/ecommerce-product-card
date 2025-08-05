@@ -1,9 +1,15 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./ProductCard.css"; // optional CSS if you want custom styles
 
 const ProductCard = ({ product, addProduct }) => {
   const isOutOfStock = product.rating?.count === 0;
+  const [selectedVariant, setSelectedVariant] = useState("");
+
+  const handleAddToCart = () => {
+    if (!selectedVariant) return;
+    addProduct({ ...product, selectedVariant });
+  };
 
   return (
     <div className="product-card card h-100 shadow-sm">
@@ -19,12 +25,16 @@ const ProductCard = ({ product, addProduct }) => {
         </h6>
         <p className="text-muted mb-1">${product.price.toFixed(2)}</p>
 
-        {/* Variant dropdown (mocked) */}
-        <select className="form-select form-select-sm mb-2">
-          <option>Select Variant</option>
-          <option>Small</option>
-          <option>Medium</option>
-          <option>Large</option>
+        {/* Variant dropdown */}
+        <select
+          className="form-select form-select-sm mb-2"
+          value={selectedVariant}
+          onChange={(e) => setSelectedVariant(e.target.value)}
+        >
+          <option value="">Select Variant</option>
+          <option value="Small">Small</option>
+          <option value="Medium">Medium</option>
+          <option value="Large">Large</option>
         </select>
 
         <div className="d-flex justify-content-center gap-2">
@@ -33,8 +43,8 @@ const ProductCard = ({ product, addProduct }) => {
           </Link>
           <button
             className="btn btn-dark btn-sm"
-            onClick={() => addProduct(product)}
-            disabled={isOutOfStock}
+            onClick={handleAddToCart}
+            disabled={isOutOfStock || !selectedVariant}
           >
             {isOutOfStock ? "Out of Stock" : "Add to Cart"}
           </button>
